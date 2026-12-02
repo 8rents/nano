@@ -1,0 +1,53 @@
+## Nanorc Color Names & Values
+## ===========================
+# This document serves 3 purposes:
+# 1. To put in order the 16 basic ansii colors (color0-15)
+# 2. To understand how the 23 extended colors relate to the basic 16
+#	 Are they set hex values? or relative to the 16 as gray is brightblack
+# 3. If they are relational and change with the terminal to put them in a relative order.
+#	 Would that order be based on brightness or hue or both?
+
+## Basic colors (in order, 0-15)
+color black           	"\<black\>"
+color brightblack 		"\<(light|bright)black\>"
+color red           	"\<red\>"
+color brightred         "\<(light|bright)red\>"
+color green         	"\<green\>"
+color brightgreen       "\<(light|bright)green\>"
+color yellow        	"\<yellow\>"
+color lightyellow       "\<(light|bright)yellow\>"
+color blue          	"\<blue\>"
+color brightblue       "\<(light|bright)blue\>"
+color magenta       	"\<magenta\>"
+color lightmagenta      "\<(light|bright)magenta\>"
+color cyan          	"\<cyan\>"
+color lightcyan         "\<(light|bright)cyan\>"
+color white         	"\<white\>"
+color lightwhite 		"\<(light|bright)white\>"
+color normal    		"\<normal\>"
+
+## Extended Colors (by hue)
+color rosy      		"\<rosy\>"
+color pink      		"\<pink\>"
+color crimson   		"\<crimson\>"
+color purple    		"\<purple\>"
+color beet      		"\<beet\>"
+color mauve     		"\<mauve\>"
+color plum      		"\<plum\>"
+color sea       		"\<sea\>"
+color lagoon    		"\<lagoon\>"
+color sky       		"\<sky\>"
+color teal      		"\<teal\>"
+color mint      		"\<mint\>"
+color lime      		"\<lime\>"
+color sage      		"\<sage\>"
+color sand      		"\<sand\>"
+color latte     		"\<latte\>"
+color peach     		"\<peach\>"
+color orange    		"\<orange\>"
+color brick     		"\<brick\>"
+color tawny     		"\<tawny\>"
+color brown     		"\<brown\>"
+color ocher     		"\<ocher\>"
+color slate     		"\<slate\>"
+color gray				"\<gr[ea]y\>"		# is brightblack

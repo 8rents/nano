@@ -1,0 +1,414 @@
+## nanorc
+## ======
+## User level nano config file. Install to: $HOME/.config/nano
+#  Created using nano 9.3 on Android - options marked with * are not supported in said version
+#  Edited: Sunday, November 29thy 2026 @ 7:02:23pm PST
+
+
+## Sections
+## =================+++++~
+# 1. System nanorc files
+# 2. Interface Settings
+# 3. Editing Settings
+# 4. Keybinds Modernized
+# 5. Colorscheme
+# 6. Syntax Highlighting
+
+
+
+## system nanorc files
+## ===============+
+## Must be absolute links. In the order they are loaded:
+# 1. System-wide configuration file.
+#    - /etc/nanorc
+# 2. Per-user configuration files (1 of the 3)
+#    - ~/.nanorc
+#    - $XDG_CONFIG_HOME/nano/nanorc
+#    -  ~/.config/nano/nanlorc
+
+# Syntax definitions for the syntax coloring
+# note: less common languages in extras & custom user in
+#    - /usr/share/nano/*.nanorc
+#    - /usr/share/nano/extra/*.nanorc
+#    - ./lib/nano-syntax-highlighting/*.nanorc
+
+
+## Colors in Nano
+## --------------
+
+## Color options syntax:
+# set option [bold,][italic,]foreground,background
+# note on shorthand: setting one value will set the foreground color. If you see a comma before a single value thats specifys leaving the foreground the default color and reassigning the background.
+
+
+## Basic Colors Names [Always Supported / Standard 8 Colors]
+# These will play nicely with the existing terminal theme
+# black, red, green, yellow, blue, magenta, cyan, white, normal
+## Bright basic color names
+# [for 16 color terminal schemes/ almost always supported]
+# The above 8 names prefixed with bright (ex. brightred, brightcyan)
+
+## Extended Color Names [Less Supported]
+# These are for 256 color schemes using these colors will override the existing terminal color scheme values (Uncommentting the below line should show the color of each color)
+# pink, purple, mauve, lagoon, mint, lime, peach, orange, latte, rosy, beet, plum, sea, sky, slate, teal, sage, brown, ocher, sand, tawny, brick, crimson, normal
+
+
+
+# Load System confifurations first, then override them with user configs
+include /data/data/com.termux/files/usr/share/nano/*.nanorc
+include /data/data/com.termux/files/usr/share/nano/extra/*.nanorc
+
+
+## Interface Settings
+## ------------------
+## How nano looks and responds
+
+
+## Help lines on bottom (disabled)
+
+# nohelp - Hide help on bottom
+set nohelp
+
+
+# keys colors - In the 2 bottom lines of help text key color is the keyboard shortcut color
+set keycolor bold,slate
+
+# functioncolor - In the 2 bottom lines of help text functioncolor is the description next to the keyboard shortcuts
+set functioncolor slate
+
+
+## Line Numbers
+
+# linenumbers - Show line numbers on the left side
+set linenumbers
+
+# Line number color. Background is gutter
+set numbercolor slate,black
+
+
+## Scrollbar Settings
+
+# indicator - Display a "scrollbar" on the right side
+set indicator
+
+# scrollercolor - Use this color combination for the indicator alias “scrollbar”. See set titlecolor for more details. Background is the gutter.
+set scrollercolor slate
+# values: [italic,][bold,]fg-color,bg-color
+
+
+## Minibar/titlebar/statusbar Settings
+## Enabling the minibar hides the titlebar. The status bar displays over the minibar or titlebar and displays state messages like errors, state info.
+
+
+# zero - Setting this hides both minibar and titlebar. Enabling minibar does not override this setting.
+unset zero
+
+# minibar - Enabling bottom minibar instead of the top titlebar
+set minibar
+
+# Bottom minibar color
+set minicolor bold,gray,normal
+
+# titlecolor - titlebar colors. O ly applies if minibar is unset.
+set titlecolor bold,gray,normal
+
+
+
+## Statusbar - displays on bottom to show status info or errors
+
+# quickblank - Do quick statusbar blanking. Statusbar messages will disappear after 1 keystroke instead of 25
+unset quickblank
+
+# statuscolor - Use this color combination for the status bar. See set titlecolor for more details.
+set statuscolor bold,gray
+
+# statusbar error color
+set errorcolor bold,white,crimson
+
+# promptcolor - The input/dialog that appears when you are going to save a file
+set promptcolor bold,lime,slate
+
+
+# stateflags - Use the top-right corner of the screen in the title bar or the bottom minibar at column 77. State flags are:
+# - I - auto-indenting
+# - M - text marking is on. (ctrl+6) or (alt+m) toggles this on/off
+# - L - hard-wrapping (breaking long lines)
+# - R - recording a macro
+# - S - when soft-wrapping
+# - * (after file name) - means that the buffer has been modified and is unsaved
+set stateflags
+
+# positionlog - Display the cursor position row,col in the status bar or minibar at column 50
+set positionlog
+
+# constantshow - Constantly display the cursor position and line number on the statusbar/minibar as x,y at column 50. If unset it will disappear after x number of keystrokes.
+set constantshow
+
+
+# showcursor - Put the cursor on the highlighted item in the file browser, and show the cursor in the help viewer, to aid braille users and people with poor vision
+set showcursor
+
+
+## Text Length Stripe
+
+# guidestripe - Draw a vertical stripe at the given column, to help judge the width of the text.
+set guidestripe 84
+
+# stripecolor - Use this color combination for the vertical guiding text stripe
+set stripecolor ,gray
+# values: italic, bold, fg-color, bg-color
+
+
+# Log search and replace strings to ~/.nano_history
+set historylog
+
+# Enable the file browser and multiple file buffers to open more than one file at a time. Move between files with `alt+,` and `alt+.`
+set multibuffer
+
+# * smooth - Use smooth scrolling. Line by line, not chunks
+# set smooth
+
+# * nofollow - Don't follow symlinks when writing files
+# unset nofollow
+
+
+
+
+## Editor Settings
+## ===============
+
+
+# * morespace - Use blank line below title bar for editing
+# unset morespace
+
+
+# mouse - Enable mouse support, When enabled, mouse clicks can be used to place the cursor, set the mark (with a double click),
+set mouse
+
+
+# allow_insecure_backup - When backing up files, allow the backup to succeed even if its permissions can't be (re)set due to special OS considerations. You should NOT enable this option unless you are sure you need it.
+unset allow_insecure_backup
+
+# backup - When writing a file, creates a backup of the current file
+# backupdir is set to: "~/.system/data/nano/backup"
+set backup
+
+# backupdir - Make and keep not just one backup file, but make and keep a uniquely numbered one every time a file is saved — when backups are enabled with set backup or --backup or -B. The uniquely numbered files are stored in the specified directory.
+set backupdir "~/.system/data/nano/backups"
+
+# autoindent - Automatically indent a newly created line to the same number of tabs and/or spaces as the previous line (or as the next line if the previous line is the beginning of a paragraph
+set autoindent
+
+# afterends - Make Ctrl+Right and Ctrl+Delete stop at word ends instead of beginnings
+set afterends
+
+# smarthome - Make the Home key smarter. When Home is pressed anywhere but at the very beginning of non-whitespace characters on a line, the cursor jumps to that beginning (either forwards or backwards). If the cursor is already at that position, it jumps to the true beginning of the line.
+set smarthome
+
+# softwrap - Display lines that exceed the screen's width over multiple screen lines. (You can make this soft-wrapping occur at whitespace instead of rudely at the screen's edge, by using also set atblanks.)
+set softwrap
+
+# atblanks - When soft line wrapping is enabled, make it wrap lines at blank characters (tabs and spaces) instead of always at the edge of the screen.
+set atblanks
+
+# * solosidescroll - When the cursor approaches the right edge of the edit window, scroll only the current line sideways by a large amount, instead of scrolling all visible lines sideways by just the amount needed to keep the cursor in view. This latter whole-window smooth sideways scrolling is the new default behavior. The single-line jerky sideways scrolling enabled by this option was the old behavior — the only behavior that nano knew.
+# set solosidescroll
+
+# speller - Use the given program to do spell checking and correcting, instead of using the built-in corrector that calls hunspell(1) or spell(1).
+set speller "aspell -x -c"
+
+# tabsize - Use a tab size of number columns. The value of number must be greater than 0. The default value is 8.
+set tabsize 4
+
+# tabstospaces - Convert each typed tab to spaces — to the number of spaces that a tab at that position would take up. (Note: pasted tabs are not converted.)
+unset tabstospaces
+
+# set unix - Save a file by default in Unix format. This overrides nano's default behavior of saving a file in the format that it had. (This option has no effect when you also use set noconvert.)
+unset unix
+
+# Don't convert files from DOS/Mac format
+unset noconvert
+
+
+# Don't add newlines to the ends of files
+set nonewlines
+
+# trimblanks - Remove trailing whitespace from wrapped lines when automatic hard-wrapping occurs or when text is justified.
+set trimblanks
+
+# Detect word boundaries more accurately by treating punctuation characters as part of a word
+set wordbounds
+
+# Let  an  unmodified  Backspace  or  Delete erase the marked region (instead of a single character, and without affecting the cutbuffer)
+set zap
+
+# Do case sensitive searches by default
+unset casesensitive
+
+# selectedcolor - Use this color combination for selected text. See set titlecolor for more details.
+set selectedcolor bold,white,crimson
+
+# set spotlightcolor - Use this color combination for highlighting a search match. The default value is black,lightyellow. See set titlecolor for valid color names.
+set spotlightcolor bold,white,lime
+
+
+
+
+
+## Keybindings
+## ===========
+## Modernized keybindings for hands down the most dissed editor on the command line.
+# List of functions: https://man.archlinux.org/man/nanorc.5.en
+# Modern Nano Keybindings for: nano 7.2
+# Syntax highlights (path might be different)
+
+## Keybinds Cheatsheet
+## ~~~~~~~~~~~~~~~~~~~
+
+## Save / Quit
+# ctrl+Q    Quit
+# ctrl+S    Save
+# alt+S     Save As
+
+## Undo / Redo Last Command
+# ctrl-Z    Undo
+# alt-Z     Redo
+
+## Copy / Paste
+# ctrl+C    Copy
+# ctrl+V    Paste
+# ctrl+X    Cut
+# ctrl+K    Zap: Delete line
+
+## Edit Current Line
+# alt+[     Unindent current line
+# alt+]     Indent current line
+# ctrl+/    Comment/uncomment current line
+
+## Find / Replace
+# ctrl+F    Search forwards (= alt+W with prompt)
+# alt+F     Search backwards (= alt+E with prompt)
+# ctrl+R    Replace
+# ctrl+G    Find Next
+# alt+G     Find Previous
+
+## Macros
+# alt+:     Record macro
+# alt+;     Play macro
+
+## Buffer Navigation
+# alt+,     switch to previous file
+# alt+.     switch to next file
+# ctrl+T    Run terminal command and place output in new buffer
+
+## Edit Document
+# ctrl+E    Spell Check
+# alt+F     Format Document
+# alt+L     Lint Document
+
+## Navigation
+# ctrl+L    goto line number
+# ctrl+Up   goto previous block
+# ctrl+Dwn  goto next block
+# ctrl+}    goto matching bracket
+# alt+Up    goto head of file (vials+like)
+# alt+Dwn   goto end of file
+
+## Keybinding Syntax
+## ~~~~~~~~~~~~~~~~~
+## bind keys function menu
+# ex.  bind ^O browser browser - Opens file browser
+
+## Do Not Rebind the following
+## ---------------------------
+# ^M (Enter) - not good idea
+# ^I (Tab) - not good idea
+# ^[ (Es) is not possible,
+
+## Valid Functions
+## ~~~~~~~~~~~~~~~
+
+## Keybinds Menus
+## ~~~~~~~~~~~~~~
+# main - The main editor window where text is entered and edited.
+# help - The help-viewer menu.
+# search - The search menu (AKA whereis).
+# replace - The 'search to replace' menu.
+# replacewith - The 'replace with' menu, which comes up after 'search to replace'
+# yesno - The  'yesno' menu, where the Yes/No/All/Cancel question is asked.
+# gotoline - The 'goto line (and column)' menu.
+# writeout - The 'write file' menu.
+# insert - The 'insert file' menu.
+# browser - The 'file browser' menu, for selecting a file to be opened or inserted or written to.
+# whereisfile - The 'search for a file' menu in the file browser.
+# gotodir - The 'go to directory' menu in the file browser.
+# execute - The menu for inserting the output from an external command, or for filtering the buffer (or the marked region) through an external command, or for executing one of several tools.
+# spell - The menu of the integrated spell checker where the user can edit a misspelled word.
+# linter - The linter menu, which allows jumping through the linting messages.
+# all - A special name that encompasses all menus. For bind it means all menus where the specified function exists; for unbind it means all menus where the specified key exists.
+
+## Modernized Keybinds
+## -------------------
+## Here are the actual Keybinds
+
+## Saving & closing
+bind ^Q   exit          all     # quit
+bind ^S   savefile      all     # save
+bind M-S  writeout      all     # save as
+bind ^O   insert        all     # Open a file in a new buffer
+bind ^T   execute       main    # Run a command and capture output in new buffer
+
+## Undoing
+bind ^Z   undo          main    # undo last command
+bind M-Z  redo          main    # redo last command
+
+## Copy / Pasting
+bind ^C   copy          main    # copy
+bind ^X   cut           main    # cut
+bind ^V   paste         main    # paste
+bind ^K   zap           main    # delete rest of line
+
+## Current line editing
+bind M-]    indent      main     # Indent current line
+bind M-[    unindent    main     # Unindent current line
+bind ^/     comment     main     # Comment current line
+
+## Navigation
+bind ^L     gotoline    all      # Go To line number
+bind M-A    firstline   all      # Go To beginning of Document
+bind M-E    lastline    all      # Go to end of document
+
+## Selection
+bind M-M    mark        main   # set mark
+bind ^A "{firstline}{mark}{lastline}" main  # select all
+
+## Search
+bind ^F     whereis     all     # find
+bind M-F    wherewas    all     # find backwards
+bind ^G     findnext    all     # find next
+bind M-G   findprevious all     # find previous
+bind ^R     replace     all     # replace
+
+## Formatting
+bind ^E     speller     all      # Open spell checker
+bind M-F    formatter   main     # format document
+bind M-L    linter      all      # lint document
+
+
+
+## Disabled
+## ========
+
+
+
+## Improved Syntax Highlighting
+## ================
+
+include /data/data/com.termux/files/home/dotfiles/nano/syntax/*.nanorc
+
+
+## Credits
+## -------
+# - https://github.com/8rents/nano
+# - https://www.reddit.com/r/linux/comments/1f3jeoo/
+# - https://github.com/davidhcefx/Modern-Nano-Keybinding
