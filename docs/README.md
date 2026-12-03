@@ -1,4 +1,4 @@
-[Nano](../README.md) __|__ __Documentation__
+ee[Nano](../README.md) __|__ __Documentation__
 
 ---
 
@@ -8,7 +8,7 @@
 
 ---
 
-## Guides & Articles 
+## Guides & Articles
 
 The following are articles I've written to help you understand your nano config a bit better.
 

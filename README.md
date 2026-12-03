@@ -13,13 +13,13 @@ __Nano__ __|__ [Documentation](docs/README.md)
 - Modern key bindings
 - New & Improved color schemes
 - A Better, cooler looking, and more functional interface
-- *Only the best options enabled*
+- *Only the best options enabled!*
 
 ---
 
 ## What it looks like
 
-![screenshot](https://raw.githubusercontent.com/8rents/nano/refs/heads/main/screenshot.jpg)
+![screenshot](https://raw.githubusercontent.com/8rents/_/refs/heads/i/screenshots/nano-screenshot.png)
 
 ---
 
@@ -93,7 +93,7 @@ The following keybindings have been added to modernize nano with other text edit
 
 - `alt+:`     Record macro
 - `alt+;`   Play macro
-
+ee
 ### Buffer Navigation
 
 - `alt+,`     switch to previous file
@@ -131,7 +131,7 @@ Where this repository is going and where it's been
 
 Articles to help you better understand configuring nano
 
-- [Multibuffer& Workflow Tips](docs/multibuffer-and-tips.md)
+- [Multibuffer & Workflow Tips](docs/multibuffer-and-tips.md)
 - [Working with colors in Nano](docs/colors.md)
 - [Notable Options](docs/notable-options.md)
 - [Functions in Nano and binding them to create a more modern feel](docs/function-binding.md)

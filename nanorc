@@ -1,40 +1,27 @@
 ## nanorc
 ## ======
-## User level nano config file. Install to: $HOME/.config/nano
-#  Created using nano 9.3 on Android - options marked with * are not supported in said version
-#  Edited: Sunday, November 29thy 2026 @ 7:02:23pm PST
+#  Modernizing the most dissed text editor on the command line
+#  User level nano config file. Install to: $XDG_CONFIG_HOME/nano
+#  Created using nano 9.3 on Android. Options marked with * are not supported in said version
+#  GitHub: 8rents/nano
+#  Edited: Wednesday, December 22nd 2026 @ 10:07pm PST
 
 
 ## Sections
-## =================+++++~
-# 1. System nanorc files
+## ===================
+# 0. How to's
 # 2. Interface Settings
 # 3. Editing Settings
 # 4. Keybinds Modernized
 # 5. Colorscheme
 # 6. Syntax Highlighting
 
-
-
-## system nanorc files
-## ===============+
-## Must be absolute links. In the order they are loaded:
-# 1. System-wide configuration file.
-#    - /etc/nanorc
-# 2. Per-user configuration files (1 of the 3)
-#    - ~/.nanorc
-#    - $XDG_CONFIG_HOME/nano/nanorc
-#    -  ~/.config/nano/nanlorc
-
-# Syntax definitions for the syntax coloring
-# note: less common languages in extras & custom user in
-#    - /usr/share/nano/*.nanorc
-#    - /usr/share/nano/extra/*.nanorc
-#    - ./lib/nano-syntax-highlighting/*.nanorc
+## How tos
+## =======
 
 
 ## Colors in Nano
-## --------------
+## -----------------
 
 ## Color options syntax:
 # set option [bold,][italic,]foreground,background
@@ -53,52 +40,67 @@
 # pink, purple, mauve, lagoon, mint, lime, peach, orange, latte, rosy, beet, plum, sea, sky, slate, teal, sage, brown, ocher, sand, tawny, brick, crimson, normal
 
 
+## Configuration Files load order
+## ------------------------------
+# Must be absolute links. In the order they are loaded:
+# 1. System-wide configuration file.
+#    - /etc/nanorc
+# 2. Per-user configuration files (1 of the 3)
+#    - ~/.nanorc
+#    - $XDG_CONFIG_HOME/nano/nanorc
+#    -  ~/.config/nano/nanorc
+# Syntax definitions for the syntax coloring
+# note: less common languages in extras & custom user in
+#    - /usr/share/nano/*.nanorc
+#    - /usr/share/nano/extra/*.nanorc
+#    - ./lib/nano-syntax-highlighting/*.nanorc
 
-# Load System confifurations first, then override them with user configs
-include /data/data/com.termux/files/usr/share/nano/*.nanorc
-include /data/data/com.termux/files/usr/share/nano/extra/*.nanorc
 
 
-## Interface Settings
-## ------------------
+## 1. Interface Settings
+## ======================
 ## How nano looks and responds
 
 
 ## Help lines on bottom (disabled)
+## -------------------------------
+#  press `alt+x` to enable this highly useful feature
 
 # nohelp - Hide help on bottom
 set nohelp
 
-
 # keys colors - In the 2 bottom lines of help text key color is the keyboard shortcut color
-set keycolor bold,slate
+set keycolor bold,lightmagenta
 
 # functioncolor - In the 2 bottom lines of help text functioncolor is the description next to the keyboard shortcuts
-set functioncolor slate
+set functioncolor cyan
 
 
 ## Line Numbers
+## --------------------
 
 # linenumbers - Show line numbers on the left side
 set linenumbers
 
 # Line number color. Background is gutter
-set numbercolor slate,black
+set numbercolor black
 
 
 ## Scrollbar Settings
+## --------------------
 
 # indicator - Display a "scrollbar" on the right side
 set indicator
 
 # scrollercolor - Use this color combination for the indicator alias “scrollbar”. See set titlecolor for more details. Background is the gutter.
-set scrollercolor slate
+set scrollercolor black
 # values: [italic,][bold,]fg-color,bg-color
 
 
 ## Minibar/titlebar/statusbar Settings
-## Enabling the minibar hides the titlebar. The status bar displays over the minibar or titlebar and displays state messages like errors, state info.
+## -----------------------------------
 
+## Enabling the minibar hides the titlebar. The status bar displays over the minibar or titlebar and displays state messages like errors, state info.
 
 # zero - Setting this hides both minibar and titlebar. Enabling minibar does not override this setting.
 unset zero
@@ -113,8 +115,9 @@ set minicolor bold,gray,normal
 set titlecolor bold,gray,normal
 
 
-
 ## Statusbar - displays on bottom to show status info or errors
+## ------------------------------------------------------------
+#  Messages in grey, Saves in lime green, errors in crimson
 
 # quickblank - Do quick statusbar blanking. Statusbar messages will disappear after 1 keystroke instead of 25
 unset quickblank
@@ -127,7 +130,6 @@ set errorcolor bold,white,crimson
 
 # promptcolor - The input/dialog that appears when you are going to save a file
 set promptcolor bold,lime,slate
-
 
 # stateflags - Use the top-right corner of the screen in the title bar or the bottom minibar at column 77. State flags are:
 # - I - auto-indenting
@@ -145,12 +147,8 @@ set positionlog
 set constantshow
 
 
-# showcursor - Put the cursor on the highlighted item in the file browser, and show the cursor in the help viewer, to aid braille users and people with poor vision
-set showcursor
-
-
 ## Text Length Stripe
-
+## -----------------
 # guidestripe - Draw a vertical stripe at the given column, to help judge the width of the text.
 set guidestripe 84
 
@@ -159,32 +157,49 @@ set stripecolor ,gray
 # values: italic, bold, fg-color, bg-color
 
 
+## History Log
+## -----------
+
 # Log search and replace strings to ~/.nano_history
 set historylog
+
+
+## Multiple Files & Browser
+## ------------------------
 
 # Enable the file browser and multiple file buffers to open more than one file at a time. Move between files with `alt+,` and `alt+.`
 set multibuffer
 
-# * smooth - Use smooth scrolling. Line by line, not chunks
-# set smooth
-
-# * nofollow - Don't follow symlinks when writing files
-# unset nofollow
+# showcursor - Put the cursor on the highlighted item in the file browser, and show the cursor in the help viewer, to aid braille users and people with poor vision
+set showcursor
 
 
 
+## 2. Editor Settings
+## ==================
+#  Options to make text editing just slightly more enjoyable
 
-## Editor Settings
-## ===============
-
-
-# * morespace - Use blank line below title bar for editing
-# unset morespace
-
+# selectedcolor - Use this color combination for selected text. See set titlecolor for more details.
+set selectedcolor bold,white,crimson
 
 # mouse - Enable mouse support, When enabled, mouse clicks can be used to place the cursor, set the mark (with a double click),
 set mouse
 
+# smarthome - Make the Home key smarter. When Home is pressed anywhere but at the very beginning of non-whitespace characters on a line, the cursor jumps to that beginning (either forwards or backwards). If the cursor is already at that position, it jumps to the true beginning of the line.
+set smarthome
+
+# autoindent - Automatically indent a newly created line to the same number of tabs and/or spaces as the previous line (or as the next line if the previous line is the beginning of a paragraph
+set autoindent
+
+# afterends - Make Ctrl+Right and Ctrl+Delete stop at word ends instead of beginnings
+set afterends
+
+# Don't add newlines to the ends of files
+set nonewlines
+
+
+## File Backups
+## ------------
 
 # allow_insecure_backup - When backing up files, allow the backup to succeed even if its permissions can't be (re)set due to special OS considerations. You should NOT enable this option unless you are sure you need it.
 unset allow_insecure_backup
@@ -196,14 +211,9 @@ set backup
 # backupdir - Make and keep not just one backup file, but make and keep a uniquely numbered one every time a file is saved — when backups are enabled with set backup or --backup or -B. The uniquely numbered files are stored in the specified directory.
 set backupdir "~/.system/data/nano/backups"
 
-# autoindent - Automatically indent a newly created line to the same number of tabs and/or spaces as the previous line (or as the next line if the previous line is the beginning of a paragraph
-set autoindent
 
-# afterends - Make Ctrl+Right and Ctrl+Delete stop at word ends instead of beginnings
-set afterends
-
-# smarthome - Make the Home key smarter. When Home is pressed anywhere but at the very beginning of non-whitespace characters on a line, the cursor jumps to that beginning (either forwards or backwards). If the cursor is already at that position, it jumps to the true beginning of the line.
-set smarthome
+## Text Wrapping
+## -------------
 
 # softwrap - Display lines that exceed the screen's width over multiple screen lines. (You can make this soft-wrapping occur at whitespace instead of rudely at the screen's edge, by using also set atblanks.)
 set softwrap
@@ -211,11 +221,22 @@ set softwrap
 # atblanks - When soft line wrapping is enabled, make it wrap lines at blank characters (tabs and spaces) instead of always at the edge of the screen.
 set atblanks
 
-# * solosidescroll - When the cursor approaches the right edge of the edit window, scroll only the current line sideways by a large amount, instead of scrolling all visible lines sideways by just the amount needed to keep the cursor in view. This latter whole-window smooth sideways scrolling is the new default behavior. The single-line jerky sideways scrolling enabled by this option was the old behavior — the only behavior that nano knew.
-# set solosidescroll
+# Detect word boundaries more accurately by treating punctuation characters as part of a word
+set wordbounds
+
+# trimblanks - Remove trailing whitespace from wrapped lines when automatic hard-wrapping occurs or when text is justified.
+set trimblanks
+
+
+## Spell Check (aspell)
+## --------------------
 
 # speller - Use the given program to do spell checking and correcting, instead of using the built-in corrector that calls hunspell(1) or spell(1).
 set speller "aspell -x -c"
+
+
+## Tabs & Spaces
+## -------------
 
 # tabsize - Use a tab size of number columns. The value of number must be greater than 0. The default value is 8.
 set tabsize 4
@@ -223,34 +244,15 @@ set tabsize 4
 # tabstospaces - Convert each typed tab to spaces — to the number of spaces that a tab at that position would take up. (Note: pasted tabs are not converted.)
 unset tabstospaces
 
-# set unix - Save a file by default in Unix format. This overrides nano's default behavior of saving a file in the format that it had. (This option has no effect when you also use set noconvert.)
-unset unix
-
-# Don't convert files from DOS/Mac format
-unset noconvert
-
-# whitespace "characters" - Set the two characters used to indicate the presence of tabs and spaces. They must be single-column characters. The default pair for a UTF-8 locale is "»⋅", and for other locales ">.".
-
 # wordchars "characters" - Specify which other characters (besides the normal alphanumeric ones) should be considered as parts of words. When using this option, you probably want to unset wordbounds.
 set wordchars "'"
-
-# Don't add newlines to the ends of files
-set nonewlines
-
-# trimblanks - Remove trailing whitespace from wrapped lines when automatic hard-wrapping occurs or when text is justified.
-set trimblanks
-
-# Detect word boundaries more accurately by treating punctuation characters as part of a word
-set wordbounds
 
 # Let  an  unmodified  Backspace  or  Delete erase the marked region (instead of a single character, and without affecting the cutbuffer)
 set zap
 
 
-# selectedcolor - Use this color combination for selected text. See set titlecolor for more details.
-set selectedcolor bold,white,crimson
-
 ## Searching
+## ---------
 
 # Do case sensitive searches by default
 unset casesensitive
@@ -259,18 +261,40 @@ unset casesensitive
 set spotlightcolor bold,white,lime
 
 
+## File Conversions
+## ----------------
+
+# set unix - Save a file by default in Unix format. This overrides nano's default behavior of saving a file in the format that it had. (This option has no effect when you also use set noconvert.)
+unset unix
+
+# Don't convert files from DOS/Mac format
+unset noconvert
 
 
+## Disabled Options
+## ----------------
+#  Options listed in manpages but don't work in this version if at all
 
-## Keybindings
-## ===========
-## Modernized keybindings for hands down the most dissed editor on the command line.
-# List of functions: https://man.archlinux.org/man/nanorc.5.en
-# Modern Nano Keybindings for: nano 7.2
-# Syntax highlights (path might be different)
+# * solosidescroll - When the cursor approaches the right edge of the edit window, scroll only the current line sideways by a large amount, instead of scrolling all visible lines sideways by just the amount needed to keep the cursor in view. This latter whole-window smooth sideways scrolling is the new default behavior. The single-line jerky sideways scrolling enabled by this option was the old behavior — the only behavior that nano knew.
+# set solosidescroll
+
+# * morespace - Use blank line below title bar for editing
+# unset morespace
+
+# whitespace "characters" - Set the two characters used to indicate the presence of tabs and spaces. They must be single-column characters. The default pair for a UTF-8 locale is "»⋅", and for other locales ">.".
+# unset whitespace "»⋅"
+
+
+## 3. Keybindings
+## ==============
+#  Modern Nano Keybindings for: nano 7.2
+#  Bringing nano up to speed with every other text editor (requires a lot of configuration)
+#  List of functions: https://man.archlinux.org/man/nanorc.5.en
+
 
 ## Keybinds Cheatsheet
-## ~~~~~~~~~~~~~~~~~~~
+## -------------------
+#  The keybinds listed below are the end result
 
 ## Save / Quit
 # ctrl+Q    Quit
@@ -321,42 +345,45 @@ set spotlightcolor bold,white,lime
 # alt+Up    goto head of file (vials+like)
 # alt+Dwn   goto end of file
 
+
 ## Keybinding Syntax
-## ~~~~~~~~~~~~~~~~~
-## bind keys function menu
-# ex.  bind ^O browser browser - Opens file browser
+## ------------------
+# `bind keys function menu`
+#  example to opens file browser: `bind ^O browser browser`
+
 
 ## Do Not Rebind the following
 ## ---------------------------
-# ^M (Enter) - not good idea
-# ^I (Tab) - not good idea
-# ^[ (Es) is not possible,
+#  Basically dividing by 0 in nano sad, proceedurally coded brain...
+#  ^M (Enter) - not good idea, nano choaks
+#  ^I (Tab) - bad idea, system error and restart
+#  ^[ (Es) - is not possible or computer catches fire
 
-## Valid Functions
-## ~~~~~~~~~~~~~~~
 
 ## Keybinds Menus
-## ~~~~~~~~~~~~~~
-# main - The main editor window where text is entered and edited.
-# help - The help-viewer menu.
-# search - The search menu (AKA whereis).
-# replace - The 'search to replace' menu.
-# replacewith - The 'replace with' menu, which comes up after 'search to replace'
-# yesno - The  'yesno' menu, where the Yes/No/All/Cancel question is asked.
-# gotoline - The 'goto line (and column)' menu.
-# writeout - The 'write file' menu.
-# insert - The 'insert file' menu.
-# browser - The 'file browser' menu, for selecting a file to be opened or inserted or written to.
-# whereisfile - The 'search for a file' menu in the file browser.
-# gotodir - The 'go to directory' menu in the file browser.
-# execute - The menu for inserting the output from an external command, or for filtering the buffer (or the marked region) through an external command, or for executing one of several tools.
-# spell - The menu of the integrated spell checker where the user can edit a misspelled word.
-# linter - The linter menu, which allows jumping through the linting messages.
-# all - A special name that encompasses all menus. For bind it means all menus where the specified function exists; for unbind it means all menus where the specified key exists.
+## --------------
+#  A menu needs to be specified for each keybind because it is obviously the simplest way of allowing users to try to fix this dumpster fire themselves. The menus are:
+#  main - The main editor window where text is entered and edited.
+#  help - The help-viewer menu.
+#  search - The search menu (AKA whereis).
+#  replace - The 'search to replace' menu.
+#  replacewith - The 'replace with' menu, which comes up after 'search to replace'
+#  yesno - The  'yesno' menu, where the Yes/No/All/Cancel question is asked.
+#  gotoline - The 'goto line (and column)' menu.
+#  writeout - The 'write file' menu.
+#  insert - The 'insert file' menu.
+#  browser - The 'file browser' menu, for selecting a file to be opened or inserted or written to.
+#  whereisfile - The 'search for a file' menu in the file browser.
+#  gotodir - The 'go to directory' menu in the file browser.
+#  execute - The menu for inserting the output from an external command, or for filtering the buffer (or the marked region) through an external command, or for executing one of several tools.
+#  spell - The menu of the integrated spell checker where the user can edit a misspelled word.
+#  linter - The linter menu, which allows jumping through the linting messages.
+#  all - A special name that encompasses all menus. For bind it means all menus where the specified function exists; for unbind it means all menus where the specified key exists. Makes total sense.
+
 
 ## Modernized Keybinds
 ## -------------------
-## Here are the actual Keybinds
+#  Here are the actual fixed keybinds
 
 ## Saving & closing
 bind ^Q   exit          all     # quit
@@ -402,20 +429,38 @@ bind M-F    formatter   main     # format document
 bind M-L    linter      all      # lint document
 
 
+## 4. Syntax Highlighting
+## ======================
+#  For widest coverage, First load stock syntax highlighting, then load improved highlighting to replace it.
 
-## Disabled
-## ========
+## Stock Highlighting
+## ------------------
+#  in: /data/data/com.termux/files/usr/share/nano
+#  Load System confifurations first, then override them with user configs
+include /data/data/com.termux/files/usr/share/nano/*.nanorc
+include /data/data/com.termux/files/usr/share/nano/extra/*.nanorc
 
-
-
-## Improved Syntax Highlighting
-## ================
-
+## Improved Highlighting
+## --------------------
+#n ./syntax -> ./lib/nano-syntax-highlighting
 include /data/data/com.termux/files/home/dotfiles/nano/syntax/*.nanorc
 
 
-## Credits
-## -------
-# - https://github.com/8rents/nano
-# - https://www.reddit.com/r/linux/comments/1f3jeoo/
-# - https://github.com/davidhcefx/Modern-Nano-Keybinding
+## Links
+## =====
+#  Links and helpful resources used to extinguish the longest running dumpster fire on the CLI
+
+## - Nano Settings Git Repository
+#    https://github.com/8rents/nano
+
+## - Improved Syntax Highlighting Repo (loaded as submodule)
+#    https://github.com/8rents/nano-syntax-highlighting
+
+## - Ask Reddit: What does your nanorc look like? Answer: .vimrc
+#    https://www.reddit.com/r/linux/comments/1f3jeoo
+
+## - Modernized Nano Keybindings
+#    https://github.com/davidhcefx/Modern-Nano-Keybinding
+
+
+## and with that our light weight little stock editor now loads an additional 2,139,872 lines of code and looks and works a little bit better. Fire Extinguished

@@ -78,7 +78,6 @@ Nano has limited but some capability to use external programs to edit your docum
 
 *and working on this as well...*
 
-
 ---
 
 __(Ɔ) 2026__ [8rents](https://github.com/8rents) under the [MIT License](../LICENSE.md)

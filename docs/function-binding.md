@@ -27,16 +27,16 @@
 
 bind keys function menu
 
-### Keybinding Example  
+### Keybinding Example
 
 ```
 bind ^O browser whereisfile # Opens file browser
 ```
 
-The `bind` keyword followed by the keyboard shortcut: 
+The `bind` keyword followed by the keyboard shortcut:
 
 - `^` ctrl
-- `M` alt/meta 
+- `M` alt/meta
 - `Sh` shift
 
 Then the function name (browser)
