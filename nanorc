@@ -1,5 +1,5 @@
-## nanorc
-## ======
+## nanorc for linux
+## ================
 #  Modernizing the most dissed text editor on the command line
 #  User level nano config file. Install to: $XDG_CONFIG_HOME/nano
 #  Created using nano 9.3 on Android. Options marked with * are not supported in said version
@@ -9,23 +9,27 @@
 
 ## Sections
 ## ===================
-# 0. How to's
-# 2. Interface Settings
-# 3. Editing Settings
-# 4. Keybinds Modernized
-# 5. Colorscheme
-# 6. Syntax Highlighting
+#  - How tos:
+#    a. Colors in Nano
+#    b. Config file load order
+# 1. Interface Settings
+# 2. Editing Settings
+# 3. Modernized Keybinds
+# 4. Syntax Highlighting
+
+
 
 ## How tos
 ## =======
+## A quick primer on a few things
 
 
-## Colors in Nano
+## a. Colors in Nano
 ## -----------------
 
 ## Color options syntax:
 # set option [bold,][italic,]foreground,background
-# note on shorthand: setting one value will set the foreground color. If you see a comma before a single value thats specifys leaving the foreground the default color and reassigning the background.
+# note on shorthand: setting one value will set the foreground color. If you see a comma before a single value thats specifys leaving the foreground the default color and reassigning the background
 
 
 ## Basic Colors Names [Always Supported / Standard 8 Colors]
@@ -40,7 +44,7 @@
 # pink, purple, mauve, lagoon, mint, lime, peach, orange, latte, rosy, beet, plum, sea, sky, slate, teal, sage, brown, ocher, sand, tawny, brick, crimson, normal
 
 
-## Configuration Files load order
+## b. Configuration Files load order
 ## ------------------------------
 # Must be absolute links. In the order they are loaded:
 # 1. System-wide configuration file.
@@ -437,13 +441,13 @@ bind M-L    linter      all      # lint document
 ## ------------------
 #  in: /data/data/com.termux/files/usr/share/nano
 #  Load System confifurations first, then override them with user configs
-include /data/data/com.termux/files/usr/share/nano/*.nanorc
-include /data/data/com.termux/files/usr/share/nano/extra/*.nanorc
+include /usr/share/nano/*.nanorc
+include /usr/share/nano/extra/*.nanorc
 
 ## Improved Highlighting
 ## --------------------
 #n ./syntax -> ./lib/nano-syntax-highlighting
-include /data/data/com.termux/files/home/dotfiles/nano/syntax/*.nanorc
+include ~/dotfiles/nano/syntax/*.nanorc
 
 
 ## Links
