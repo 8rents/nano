@@ -1,5 +1,5 @@
-## nanorc
-## ======
+## nanorc for Android
+## ==================
 #  Modernizing the most dissed text editor on the command line
 #  User level nano config file. Install to: $XDG_CONFIG_HOME/nano
 #  Created using nano 9.3 on Android. Options marked with * are not supported in said version
