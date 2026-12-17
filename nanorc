@@ -411,7 +411,7 @@ bind M-L    linter      all      # lint document
 ## Improved Syntax Highlighting
 ## ================
 
-include /data/data/com.termux/files/home/dotfiles/nano/syntax/*.nanorc
+include /data/data/com.termux/files/home/.config/nano/syntax/*.nanorc
 
 
 ## Credits

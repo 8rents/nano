@@ -1,5 +1,7 @@
 ## Nanorc Color Names & Values
 ## ===========================
+## This file needs to have the syntax highlighting submodule cloned to work properly
+
 # This document serves 3 purposes:
 # 1. To put in order the 16 basic ansii colors (color0-15)
 # 2. To understand how the 23 extended colors relate to the basic 16

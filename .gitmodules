@@ -1,4 +1,3 @@
-
 [submodule "nano-syntax-highlighting"]
-	path = lib/nano-syntax-highlighting
+	path = nano-syntax-highlighting
 	url = https://github.com/8rents/nano-syntax-highlighting
