@@ -8,6 +8,7 @@
 ## Sections
 ## =================+++++~
 # 1. System nanorc files
+# 2. Color Guide and system color files
 # 2. Interface Settings
 # 3. Editing Settings
 # 4. Keybinds Modernized
@@ -17,7 +18,7 @@
 
 
 ## system nanorc files
-## ===============+
+## ===============
 ## Must be absolute links. In the order they are loaded:
 # 1. System-wide configuration file.
 #    - /etc/nanorc
@@ -53,7 +54,6 @@
 # pink, purple, mauve, lagoon, mint, lime, peach, orange, latte, rosy, beet, plum, sea, sky, slate, teal, sage, brown, ocher, sand, tawny, brick, crimson, normal
 
 
-
 # Load System confifurations first, then override them with user configs
 include /data/data/com.termux/files/usr/share/nano/*.nanorc
 include /data/data/com.termux/files/usr/share/nano/extra/*.nanorc
@@ -61,14 +61,15 @@ include /data/data/com.termux/files/usr/share/nano/extra/*.nanorc
 
 ## Interface Settings
 ## ------------------
+
 ## How nano looks and responds
 
+# boldtext - For the interface, use bold instead of reverse video.  This can be overridden for specific elements by setting the options titlecolor, statuscolor, promptcolor, minicolor, keycolor, numbercolor, and/or selectedcolor in your nanorc file
 
 ## Help lines on bottom (disabled)
 
-# nohelp - Hide help on bottom
+# nohelp - Hide help on bottom. Help can be toggled with alt+x
 set nohelp
-
 
 # keys colors - In the 2 bottom lines of help text key color is the keyboard shortcut color
 set keycolor bold,slate
@@ -83,7 +84,7 @@ set functioncolor slate
 set linenumbers
 
 # Line number color. Background is gutter
-set numbercolor slate,black
+set numbercolor slate
 
 
 ## Scrollbar Settings
@@ -99,7 +100,6 @@ set scrollercolor slate
 ## Minibar/titlebar/statusbar Settings
 ## Enabling the minibar hides the titlebar. The status bar displays over the minibar or titlebar and displays state messages like errors, state info.
 
-
 # zero - Setting this hides both minibar and titlebar. Enabling minibar does not override this setting.
 unset zero
 
@@ -111,7 +111,6 @@ set minicolor bold,gray,normal
 
 # titlecolor - titlebar colors. O ly applies if minibar is unset.
 set titlecolor bold,gray,normal
-
 
 
 ## Statusbar - displays on bottom to show status info or errors
@@ -127,7 +126,6 @@ set errorcolor bold,white,crimson
 
 # promptcolor - The input/dialog that appears when you are going to save a file
 set promptcolor bold,lime,slate
-
 
 # stateflags - Use the top-right corner of the screen in the title bar or the bottom minibar at column 77. State flags are:
 # - I - auto-indenting
@@ -145,10 +143,6 @@ set positionlog
 set constantshow
 
 
-# showcursor - Put the cursor on the highlighted item in the file browser, and show the cursor in the help viewer, to aid braille users and people with poor vision
-set showcursor
-
-
 ## Text Length Stripe
 
 # guidestripe - Draw a vertical stripe at the given column, to help judge the width of the text.
@@ -158,33 +152,66 @@ set guidestripe 84
 set stripecolor ,gray
 # values: italic, bold, fg-color, bg-color
 
+## History
 
 # Log search and replace strings to ~/.nano_history
 set historylog
 
+## Mutlibuffer / File Browser
+
 # Enable the file browser and multiple file buffers to open more than one file at a time. Move between files with `alt+,` and `alt+.`
 set multibuffer
 
-# * smooth - Use smooth scrolling. Line by line, not chunks
-# set smooth
+# Read a file into a new buffer by default. (The old form of this option, --multibuffer, is deprecated.)
+set newbuffer
 
-# * nofollow - Don't follow symlinks when writing files
-# unset nofollow
+# showcursor - Put the cursor on the highlighted item in the file browser, and show the cursor in the help viewer, to aid braille users and people with poor vision
+set showcursor
+
+set cutfromcursor
+
+# jumpyscrolling 
+unset jumpyscrolling
+
+# solosidescroll - When the cursor approaches the right edge of the edit window, scroll only the current line sideways by a large amount, instead of scrolling all visible lines sideways by just the amount needed to keep the cursor in view.  This latter whole-window smooth sideways scrolling is the new default behavior.  The single-line jerky sideways scrolling enabled by this option was the old behavior -- the only behavior that nano knew.
+unset solosidescroll
 
 
+# boldtext - For the interface, use bold instead of reverse video.  This can be overrid
+unset boldtext
 
+# zero - Hide all elements of the interface (title bar, status bar, and help lines) and use all rows of the terminal for showing the contents of the buffer.  The status bar appears only when there is a significant message, and disappears after 1.5 seconds or upon the next keystroke.  With M-Z the title bar plus status bar can be toggled.  With M-X the help lines.
+unset zero
 
 ## Editor Settings
 ## ===============
 
+## Opening & Saving Files
 
-# * morespace - Use blank line below title bar for editing
-# unset morespace
+# locking - vim style file locking
+unset locking
+
+#  colonparsing - When a filename given on the command line ends in a colon plus digits and this filename does not exist, then snip the colon plus digits and understand the digits as a line number.  If the trimmed filename does not exist either, then repeat the process and understand the obtained two numbers as line and column number.  But if the doubly trimmed filename does not exist either, then forget the trimming and accept the original filename as is.  To disable this colon parsing for some file, use +1 or similar before the relevant filename.
+set colonparsing
+
+# magic - When neither the file's name nor its first line give a clue, try using libmagic to determine the applicable syntax.
+set magic
+
+# Save a changed buffer without prompting (when exiting with ^X).
+unset saveonexit
+
+# Interpret the Delete and Backspace keys differently so that both Backspace and Delete work properly.  You should only use this option when on your system either Backspace acts like Delete or Delete acts like Backspace.
+unset rebinddelete
 
 
-# mouse - Enable mouse support, When enabled, mouse clicks can be used to place the cursor, set the mark (with a double click),
+# Preserve old nano keybindings
+unset preserve
+
+# modernbindings - should set keybindings to be predictable like other modern text editors however this flag does not work with this version. Modern keybindings have been manually configured below
+# set modernbindings
+
+# mouse - (toggle with alt + m) Enable mouse support, When enabled, mouse clicks can be used to place the cursor, set the mark (with a double click). 
 set mouse
-
 
 # allow_insecure_backup - When backing up files, allow the backup to succeed even if its permissions can't be (re)set due to special OS considerations. You should NOT enable this option unless you are sure you need it.
 unset allow_insecure_backup
@@ -208,11 +235,14 @@ set smarthome
 # softwrap - Display lines that exceed the screen's width over multiple screen lines. (You can make this soft-wrapping occur at whitespace instead of rudely at the screen's edge, by using also set atblanks.)
 set softwrap
 
+
+# breaklonglines aka hardwrap - Automatically hard-wrap the current line when it becomes overlong, that is: when it becomes wider than the value given with -r (--fill).  The default value for -r is the terminal's  width minus eight.  (This option is the opposite of -w (--nowrap) -- the last one given takes effect.)
+unset breaklonglines
+
+
 # atblanks - When soft line wrapping is enabled, make it wrap lines at blank characters (tabs and spaces) instead of always at the edge of the screen.
 set atblanks
 
-# * solosidescroll - When the cursor approaches the right edge of the edit window, scroll only the current line sideways by a large amount, instead of scrolling all visible lines sideways by just the amount needed to keep the cursor in view. This latter whole-window smooth sideways scrolling is the new default behavior. The single-line jerky sideways scrolling enabled by this option was the old behavior — the only behavior that nano knew.
-# set solosidescroll
 
 # speller - Use the given program to do spell checking and correcting, instead of using the built-in corrector that calls hunspell(1) or spell(1).
 set speller "aspell -x -c"
@@ -246,7 +276,6 @@ set wordbounds
 # Let  an  unmodified  Backspace  or  Delete erase the marked region (instead of a single character, and without affecting the cutbuffer)
 set zap
 
-
 # selectedcolor - Use this color combination for selected text. See set titlecolor for more details.
 set selectedcolor bold,white,crimson
 
@@ -258,6 +287,21 @@ unset casesensitive
 # set spotlightcolor - Use this color combination for highlighting a search match. The default value is black,lightyellow. See set titlecolor for valid color names.
 set spotlightcolor bold,white,lime
 
+
+## Unsupported Settings
+## Settings in the manual that are not supported in this version
+
+# * smooth - Use smooth scrolling. Line by line, not chunks
+# set smooth
+
+# * nofollow - Don't follow symlinks when writing files
+# unset nofollow
+
+# * morespace - Use blank line below title bar for editing
+# unset morespace
+
+# * solosidescroll - When the cursor approaches the right edge of the edit window, scroll only the current line sideways by a large amount, instead of scrolling all visible lines sideways by just the amount needed to keep the cursor in view. This latter whole-window smooth sideways scrolling is the new default behavior. The single-line jerky sideways scrolling enabled by this option was the old behavior — the only behavior that nano knew.
+# set solosidescroll
 
 
 
@@ -271,6 +315,7 @@ set spotlightcolor bold,white,lime
 
 ## Keybinds Cheatsheet
 ## ~~~~~~~~~~~~~~~~~~~
+## Note: There is no distiction between upper and lower
 
 ## Save / Quit
 # ctrl+Q    Quit
@@ -357,7 +402,7 @@ set spotlightcolor bold,white,lime
 ## Modernized Keybinds
 ## -------------------
 ## Here are the actual Keybinds
-
+	
 ## Saving & closing
 bind ^Q   exit          all     # quit
 bind ^S   savefile      all     # save
@@ -403,15 +448,11 @@ bind M-L    linter      all      # lint document
 
 
 
-## Disabled
-## ========
-
-
 
 ## Improved Syntax Highlighting
 ## ================
 
-include /data/data/com.termux/files/home/.config/nano/syntax/*.nanorc
+include /data/data/com.termux/files/home/.config/nano/nano-syntax-highlighting/*.nanorc
 
 
 ## Credits

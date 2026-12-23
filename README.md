@@ -32,16 +32,6 @@ cd ~/.config
 git clone --recursive https://github.com/8rents/nano
 ```
 
-### If you've already cloned it
-
-If you've already cloned this repo, initialize and update submodules with the `submodule` command.
-
-```bash
-git submodule update --init --recursive
-```
-
-That should download and configure each of them.
-
 ### Submodules Included in this repo
 
 The following are included in this package as submodules:
@@ -52,71 +42,109 @@ Improved syntax highlighting for nano. Actively updated and growing.
 
 > **Forked from: [galenguyer/nano-syntax-highlighting](https://github.com/galenguyer/nano-syntax-highlighting)**
 
+#### If you've already cloned this repo (but didn't pull the submodules at clone)
+
+If you've already cloned this repo, initialize and update submodules with the `submodule` command.
+
+```bash
+git submodule update --init --recursive
+```
+
+That should download and configure each of them.
+
+---
+
 ## Modernized & Updated Keybindings
 
-The following keybindings have been added to modernize nano with other text editors / IDE
+The following keybindings have been added to modernize nano with other text editors/ IDE
+
+> *What's funny is that nano has a configuration option* `set modernkeybindings` *but it doesn't seem to work...*
+> *So I re-binded them myself and with the help of [davidhcefx's Modern Nano Keybindings](https://github.com/davidhcefx/Modern-Nano-Keybindings) GitHub repository.*
+
+----
+
+> [!note]
+> Nano does not distinguish between upper and lowercase when binding keys. Also only one modifier key is allowed per keybind. If either of the above were not true, "Save As" for instance would have been better `ctrl+Shift+S`, however that's 2 modifiers and a Capitol "S". No worky....
 
 ### Save / Quit
 
-- `ctrl+Q`   Quit
-- `ctrl+S`    Save
-- `alt+S`     Save As
+Shortcut | Effect
+--------:|:------
+`ctrl+Q` | Quit
+`ctrl+S` | Save
+`alt+S`  | Save As
 
 ### Undo / Redo Last Command
 
-- `ctrl+Z`    Undo
-- `alt+Z`    Redo
+Shortcut | Effect
+--------:|:------
+`ctrl+Z` |  Undo
+`alt+Z`  |  Redo
+
+
+### Making a Selection
+
+Shortcut | Effect
+--------:|:------
+`alt+M` |  Set Mark
+`ctrl + A` | Select All
 
 ### Copy / Paste
 
-- `ctrl+C`    Copy
-- `ctrl+V`    Paste
-- `ctrl+X`    Cut
-- `ctrl+K`    Zap: Delete line
+Shortcut | Effect
+--------:|:------
+`ctrl+C` | Copy
+`ctrl+V` | Paste
+`ctrl+X` | Cut
+`ctrl+K` | Zap: Delete line
 
 ### Edit Current Line
 
-- `alt+[`     Unindent current line
-- `alt+]`     Indent current line
-- `ctrl+/`    Comment/uncomment current line
-
+Shortcut | Effect
+--------:|:------
+`alt+[` | Unindent current line
+`alt+]` | Indent current line
+`ctrl+/` | Comment/uncomment current line
 
 ### Find / Replace
 
-- `ctrl+F`    Search forwards (= alt+W with prompt)
-- `alt+F`    Search backwards (= alt+E with prompt)
-- `ctrl+R`   Replace
-- `ctrl+G`    Find Next
-- `alt+G`     Find Previous
+Shortcut | Effect
+--------:|:------
+`ctrl+F` | Search forwards (= alt+W with prompt)
+`alt+F`  | Search backwards (= alt+E with prompt)
+`ctrl+R` | Replace
+`ctrl+G` | Find Next
+`alt+G`  | Find Previous
 
 ### Macros
 
-- `alt+:`     Record macro
-- `alt+;`   Play macro
+Shortcut | Effect
+-------:|:------
+`alt+:` | Record macro
+`alt+;` | Play macro
 
 ### Buffer Navigation
 
-- `alt+,`     switch to previous file
-- `alt+.`   switch to next file
-- `ctrl+T`    Run terminal command and place output in new buffer
+Shortcut | Effect
+--------:|:------
+`alt+,` | Switch to previous file
+`alt+.` | Switch to next file
+`ctrl+T` | Run terminal command and place output in new buffer
 
 ### Edit Document
 
-- `ctrl+E`    Spell Check
-- `alt+F`  Format Document
-- `alt+L`     Lint Document
-
-### Navigation
-
-- `ctrl+L`    goto line number
-- `ctrl+Up`   goto previous block
-- `ctrl+Dwn`  goto next block
-- `ctrl+}`    goto matching bracket
-- `alt+Up`    goto head of file (vialt+like)
-- `alt+Dwn`   goto end of file
-
+Shortcut | Effect
+--------:|:-----
+`ctrl+E` | Spell Check
+`alt+F` | Format Do]goto line number
+`ctrl+Up` | goto previous block
+`ctrl+Dwn` | goto next block
+`ctrl+}` | goto matching bracket
+`alt+Up` | goto head of file (vialt+like)
+`alt+Dwn` | goto end of file
 
 ---
+
 
 ## Repository Development
 
