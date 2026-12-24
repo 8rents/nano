@@ -1,23 +1,24 @@
-## nanorc
-## ======
-## User level nano config file for Android Paths
+## Android nanorc
+## =========-====
+## User level nano config file
 # Install to: $HOME/.config/nano
-# Created using nano 9.3 on Android
-# Edited: Sunday, November 29thy 2026 @ 7:02:23pm PST
+# Created using: Nano 9.3 on Android in Termux
+# Modified: Wednesday, December 23rd 2026 @ 11:06pm PST
 
 
 
-## Sections
-## ========
+## Table of Contents
+## =================
 
-# 1. System nanorc files
-# 2. Color Guide and system color files
-# 2. Interface Settings
-# 3. Editing Settings
-# 4. Keybinds Modernized
-# 5. Colorscheme
-# 6. Syntax Highlighting
-
+## Line  	Section
+# 	24  	System nanorc Files
+# 	43  	Guide to colors in Nano
+#	77  	System Syntax Highlighting Files
+# 	86  	Interface Settings
+# 	242 	Editing Settings
+# 	404 	Keybinds Modernized
+# 	461 	Improved Syntax Highlighting
+# 	469 	Links
 
 
 ## system nanorc files
@@ -39,8 +40,8 @@
 
 
 
-## Colors in Nano
-## ==============
+## Guide to colors in Nano
+## ========================
 ## How to work with colors in Nano
 
 
@@ -73,8 +74,8 @@
 
 
 
-## Load System Syntax Files
-## ========================
+## System Syntax Highlighting Files
+## ================================
 ## Then override them with user configs
 
 include /data/data/com.termux/files/usr/share/nano/*.nanorc
@@ -466,17 +467,18 @@ include /data/data/com.termux/files/home/.config/nano/lib/nano-syntax-highlighti
 
 
 
-## Credits
-## =======
+## Links
+## =====
 
-## GitHub Repository for Nano Configs
-#  https://github.com/8rents/nano
+## Nano Configs (GitHub Repository)
+#  https://github.com/8rents/nano							(origin)
 
-## Syntax Highlighting Submodule
-#  https://github.com/8rents/nano-syntax-highlighting
-
-## Reddit Thread: What does your nanorc look like?
-#  https://www.reddit.com/r/linux/comments/1f3jeoo/
+## Improved Nano Syntax Highlighting (Submodule)
+#  https://github.com/8rents/nano-syntax-highlighting		(origin)
+#  https://github.com/galenguyer/nano-syntax-highlighting 	(upstream)
 
 ## Modern Nano Keybindings Repository
-#  https://github.com/davidhcefx/Modern-Nano-Keybinding
+#  https://github.com/davidhcefx/Modern-Nano-Keybinding 	(reference)
+
+## Reddit Thread: What does your nanorc look like?
+#  https://www.reddit.com/r/linux/comments/1f3jeoo/			(reference)
