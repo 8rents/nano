@@ -157,13 +157,14 @@ set stripecolor ,gray
 # Log search and replace strings to ~/.nano_history
 set historylog
 
+
 ## Mutlibuffer / File Browser
 
 # Enable the file browser and multiple file buffers to open more than one file at a time. Move between files with `alt+,` and `alt+.`
 set multibuffer
 
 # Read a file into a new buffer by default. (The old form of this option, --multibuffer, is deprecated.)
-set newbuffer
+# set newbuffer
 
 # showcursor - Put the cursor on the highlighted item in the file browser, and show the cursor in the help viewer, to aid braille users and people with poor vision
 set showcursor
@@ -174,8 +175,7 @@ set cutfromcursor
 unset jumpyscrolling
 
 # solosidescroll - When the cursor approaches the right edge of the edit window, scroll only the current line sideways by a large amount, instead of scrolling all visible lines sideways by just the amount needed to keep the cursor in view.  This latter whole-window smooth sideways scrolling is the new default behavior.  The single-line jerky sideways scrolling enabled by this option was the old behavior -- the only behavior that nano knew.
-unset solosidescroll
-
+# unset solosidescroll
 
 # boldtext - For the interface, use bold instead of reverse video.  This can be overrid
 unset boldtext
@@ -197,12 +197,8 @@ set colonparsing
 # magic - When neither the file's name nor its first line give a clue, try using libmagic to determine the applicable syntax.
 set magic
 
-# Save a changed buffer without prompting (when exiting with ^X).
-unset saveonexit
-
 # Interpret the Delete and Backspace keys differently so that both Backspace and Delete work properly.  You should only use this option when on your system either Backspace acts like Delete or Delete acts like Backspace.
 unset rebinddelete
-
 
 # Preserve old nano keybindings
 unset preserve
@@ -210,8 +206,8 @@ unset preserve
 # modernbindings - should set keybindings to be predictable like other modern text editors however this flag does not work with this version. Modern keybindings have been manually configured below
 # set modernbindings
 
-# mouse - (toggle with alt + m) Enable mouse support, When enabled, mouse clicks can be used to place the cursor, set the mark (with a double click). 
-set mouse
+
+## File Backup
 
 # allow_insecure_backup - When backing up files, allow the backup to succeed even if its permissions can't be (re)set due to special OS considerations. You should NOT enable this option unless you are sure you need it.
 unset allow_insecure_backup
@@ -232,20 +228,38 @@ set afterends
 # smarthome - Make the Home key smarter. When Home is pressed anywhere but at the very beginning of non-whitespace characters on a line, the cursor jumps to that beginning (either forwards or backwards). If the cursor is already at that position, it jumps to the true beginning of the line.
 set smarthome
 
+
+## Text Wrapping
+
 # softwrap - Display lines that exceed the screen's width over multiple screen lines. (You can make this soft-wrapping occur at whitespace instead of rudely at the screen's edge, by using also set atblanks.)
 set softwrap
-
 
 # breaklonglines aka hardwrap - Automatically hard-wrap the current line when it becomes overlong, that is: when it becomes wider than the value given with -r (--fill).  The default value for -r is the terminal's  width minus eight.  (This option is the opposite of -w (--nowrap) -- the last one given takes effect.)
 unset breaklonglines
 
-
 # atblanks - When soft line wrapping is enabled, make it wrap lines at blank characters (tabs and spaces) instead of always at the edge of the screen.
 set atblanks
 
+# trimblanks - Remove trailing whitespace from wrapped lines when automatic hard-wrapping occurs or when text is justified.
+set trimblanks
+
+# wordchars "characters" - Specify which other characters (besides the normal alphanumeric ones) should be considered as parts of words. When using this option, you probably want to unset wordbounds.
+set wordchars "'"
+
+# Detect word boundaries more accurately by treating punctuation characters as part of a word
+set wordbounds
+
+
+## Spell Checking
 
 # speller - Use the given program to do spell checking and correcting, instead of using the built-in corrector that calls hunspell(1) or spell(1).
 set speller "aspell -x -c"
+
+
+## Text conversions on Save
+
+# Save a changed buffer without prompting (when exiting with ^X).
+unset saveonexit
 
 # tabsize - Use a tab size of number columns. The value of number must be greater than 0. The default value is 8.
 set tabsize 4
@@ -261,19 +275,10 @@ unset noconvert
 
 # whitespace "characters" - Set the two characters used to indicate the presence of tabs and spaces. They must be single-column characters. The default pair for a UTF-8 locale is "»⋅", and for other locales ">.".
 
-# wordchars "characters" - Specify which other characters (besides the normal alphanumeric ones) should be considered as parts of words. When using this option, you probably want to unset wordbounds.
-set wordchars "'"
-
 # Don't add newlines to the ends of files
 set nonewlines
 
-# trimblanks - Remove trailing whitespace from wrapped lines when automatic hard-wrapping occurs or when text is justified.
-set trimblanks
-
-# Detect word boundaries more accurately by treating punctuation characters as part of a word
-set wordbounds
-
-# Let  an  unmodified  Backspace  or  Delete erase the marked region (instead of a single character, and without affecting the cutbuffer)
+# Let  an  unmodified  Backspace or Delete erase the marked region (instead of a single character, and without affecting the cutbuffer)
 set zap
 
 # selectedcolor - Use this color combination for selected text. See set titlecolor for more details.
@@ -304,8 +309,6 @@ set spotlightcolor bold,white,lime
 # set solosidescroll
 
 
-
-
 ## Keybindings
 ## ===========
 ## Modernized keybindings for hands down the most dissed editor on the command line.
@@ -313,8 +316,8 @@ set spotlightcolor bold,white,lime
 # Modern Nano Keybindings for: nano 7.2
 # Syntax highlights (path might be different)
 
-## Keybinds Cheatsheet
-## ~~~~~~~~~~~~~~~~~~~
+## Keybinds List
+## -------------
 ## Note: There is no distiction between upper and lower
 
 ## Save / Quit
@@ -400,9 +403,8 @@ set spotlightcolor bold,white,lime
 # all - A special name that encompasses all menus. For bind it means all menus where the specified function exists; for unbind it means all menus where the specified key exists.
 
 ## Modernized Keybinds
-## -------------------
-## Here are the actual Keybinds
-	
+## ===================
+
 ## Saving & closing
 bind ^Q   exit          all     # quit
 bind ^S   savefile      all     # save
@@ -447,16 +449,13 @@ bind M-F    formatter   main     # format document
 bind M-L    linter      all      # lint document
 
 
-
-
 ## Improved Syntax Highlighting
-## ================
-
-include /data/data/com.termux/files/home/.config/nano/nano-syntax-highlighting/*.nanorc
+## ============================
+include /data/data/com.termux/files/home/.config/nano/lib/nano-syntax-highlighting/*.nanorc
 
 
 ## Credits
-## -------
+## =======
 # - https://github.com/8rents/nano
 # - https://www.reddit.com/r/linux/comments/1f3jeoo/
 # - https://github.com/davidhcefx/Modern-Nano-Keybinding

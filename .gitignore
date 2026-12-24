@@ -3,7 +3,7 @@
 # lib is a whitelist folder
 
 # Ignore Everything in lib/
-lib/
+#lib/
 
 # Include the main README.md in lib/ to allow the folder to commit
-!lib/README.md
+#!lib/README.md
